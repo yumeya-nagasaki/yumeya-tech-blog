@@ -1,0 +1,42 @@
+# yumeya-tech-blog
+
+## このリポジトリについて
+
+Astro + GitHub Pagesを使って、Webサイトを公開したいと思って作りました。
+
+## プログラミングの言語の基礎を学ぼう！
+
+色々なプログラミング言語やフレームワークの基礎が分かるようなWebサイトを目指しています。
+
+## 開発環境構築手順
+
+### 1. devcontainer.json の準備
+
+開発環境は Dev Container を使います。  
+最初に `devcontainer.json` を作成しました。
+
+nodeが入っているイメージを使用しています。
+
+以下の拡張機能を導入しています。
+
+- Astro
+- Prettier
+
+また、保存時に Prettier を使ってフォーマットする設定を入れています。
+
+### 2. Astroの導入
+
+以下のコマンドを実行して Astro を導入します。  
+テンプレートは Starlight というテンプレートを使いました。  
+Starlight は Astro 公式の技術ドキュメント用のテンプレートです。  
+[Starlight公式サイト](https://starlight.astro.build/ja/)
+
+> [!NOTE]  
+> 最初に `.devcontainer` フォルダを作成しているため、`_temp_astro` フォルダ配下にプロジェクトを作成して、そのファイルをディレクトリ直下に移動させています。
+
+```bash
+npm create astro@latest _temp_astro -- --template starlight --install
+shopt -s dotglob
+mv _temp_astro/* .
+rmdir _temp_astro
+```
