@@ -32,7 +32,7 @@ Starlight は Astro 公式の技術ドキュメント用のテンプレートで
 [Starlight公式サイト](https://starlight.astro.build/ja/)
 
 > [!NOTE]  
-> 最初に `.devcontainer` フォルダを作成しているため、`_temp_astro` フォルダ配下にプロジェクトを作成して、そのファイルをディレクトリ直下に移動させています。
+> 最初に `.devcontainer` フォルダを作成しているため、直下にプロジェクトを作成できませんでした。`_temp_astro` フォルダ配下にプロジェクトを作成して、そのファイルをディレクトリ直下に移動させています。
 
 ```bash
 npm create astro@latest _temp_astro -- --template starlight --install
@@ -40,3 +40,13 @@ shopt -s dotglob
 mv _temp_astro/* .
 rmdir _temp_astro
 ```
+
+`npm` コマンドのパラメータは以下の通りです。
+
+| パラメータ名            | 説明                                                                                      |
+| :---------------------- | :---------------------------------------------------------------------------------------- |
+| npm create astro@latest | Astro公式のプロジェクト作成パッケージの最新版を実行します。                               |
+| \_temp_astro            | 新規プロジェクトを作成するフォルダ名です。                                                |
+| --                      | npm自身に渡すオプションとその後に続くcreate-astroに渡す引数を区切るためのセパレータです。 |
+| --template starlight    | テンプレートにStarlightを選択します。                                                     |
+| --install               | プロジェクト作成後にnpm installを実行します。                                             |
