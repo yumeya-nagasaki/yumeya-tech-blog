@@ -39,6 +39,7 @@ npm create astro@latest _temp_astro -- --template starlight --install
 shopt -s dotglob
 mv _temp_astro/* .
 rmdir _temp_astro
+shopt -u dotglob
 ```
 
 `npm` コマンドのパラメータは以下の通りです。
@@ -58,3 +59,25 @@ rmdir _temp_astro
 | shopt        | Bashのシェルオプションを表示・設定する組み込みコマンド       |
 | -s           | オプションを有効にする(**set**)                              |
 | dotglob      | ドットで始まるファイル名をパス名展開（グロブ）の結果に含める |
+
+> [!NOTE]
+> ファイルの移動が完了したら、以下のコマンドで設定を無効にしておきます。
+> shopt -u dotglob
+
+### 3. Astroの起動確認
+
+以下のコマンドで開発サーバを起動します。  
+`--host` を付けるのは、コンテナのポートフォワーディング経由からも接続可能にするためです。
+
+```bash
+npm run dev -- --host
+```
+
+起動したら、ポートフォワーディングされたURLにアクセスして、Astroの画面が表示されることを確認します。
+
+### 4. サイト情報の設定
+
+`astro.config.mjs` にサイトの情報を設定します。
+
+- site: GitHubのリポジトリのURL(https://<アカウント名>.github.io)
+- base: GitHubのリポジトリ名
