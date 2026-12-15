@@ -62,7 +62,10 @@ shopt -u dotglob
 
 > [!NOTE]
 > ファイルの移動が完了したら、以下のコマンドで設定を無効にしておきます。
+>
+> ```bash
 > shopt -u dotglob
+> ```
 
 ### 3. Astroの起動確認
 
