@@ -84,3 +84,46 @@ npm run dev -- --host
 
 - site: GitHubのリポジトリのURL(https://<アカウント名>.github.io)
 - base: GitHubのリポジトリ名
+
+### 5. GitHub Actionsの設定
+
+`.github/workflows/deploy.yml` を作成し、ビルドとデプロイを自動化する処理を記載しました。  
+`main` リポジトリにプッシュ時、ビルドとデプロイが実行されます。
+
+```yaml
+name: Deploy Astro to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout your repository using git
+        uses: actions/checkout@v7
+      - name: Install, build, and upload your site
+        uses: withastro/action@v6
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
+```
